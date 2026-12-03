@@ -128,18 +128,23 @@ validate it and reject duplicate direct source or runtime skills.
 - Shared AI behavior changes are non-trivial: instruction policy, skills,
   routing, task-memory rules, and automation prompts. Evidence-only notes,
   review records, or runtime-gap updates remain routine when behavior is unchanged.
-- Do not push or amend commits unless explicitly asked.
+- Do not amend commits unless explicitly asked.
 
 ## Delivery Defaults
 - Branches are delivery units; worktrees are concurrency units.
-  At intake, declare the delivery target. Default to local unless later stages
-  are authorized.
-- Unclear-owner dirty files block switching, staging, commit, pull, push, and PR
-  work. Never use `git stash`, `git reset`, `git checkout --`, `git clean`,
-  or move unrelated work without approval.
+- After required pre-push checks pass, deliver agreed implementation work by
+  pushing its feature branch and opening or updating its draft PR. This is
+  authorized by the request to implement or continue. Use `repo-pr-handoff`
+  without seeking separate approval. Respect local-only, no-push, no-PR, and
+  analysis, plan, or review-only scope.
+- Leave unrelated or unclear-owner changes untouched. Continue in a dedicated
+  task worktree without asking.
+  Never use `git stash`, `git reset`, `git checkout --`, `git clean` without approval.
 - For non-trivial work, push/commit-and-push/ship means a feature branch and draft
-  PR unless the user requests no PR, branch-only push, or direct `main`.
-  Never merge without an explicit merge instruction.
+  PR unless the user requests no PR or a branch-only push. Merge, direct push to
+  `main` or another shared base branch, and deployment each require explicit
+  user approval. Follow the production approval rules for any action that
+  deploys to production, including an automatic deploy triggered by Git.
 - Report local, branch, PR, `main`, deployment, and cleanup separately. Do not
   call local or branch-only work merged or deployed.
 - Never delete a worktree because of age alone. Remove only owned, clean,
@@ -154,7 +159,7 @@ validate it and reject duplicate direct source or runtime skills.
 
 ## Safety
 - Do not run destructive commands unless explicitly asked.
-- Ask before network/credentialed commands when required by local repo policy.
+- Ask before network or credentialed commands only if a specific repo rule requires it.
 - Dry-run mode: if user says "describe only", "don't do it", or equivalent, do not run commands and do not edit files.
 - For local read-only access to Adrez 1Password secrets, follow
   `ops/1password-agent-access.md`. The service account is limited to the
