@@ -3,11 +3,10 @@ date: 2026-10-15
 area: tooling
 severity: P3
 source: failed-run
-status: inbox
+status: rejected
 related_task: DTE-81
 sensitive_data_checked: yes
-promote_to:
-  - local profiling helper
+promote_to: []
 ---
 
 # Limit a profiling preload to the intended Node process
@@ -36,6 +35,12 @@ Do not use a PID 1 condition for host processes or other launch arrangements.
 ## Promotion Criteria
 Add the guard to a reusable profiling helper if this local approach is adopted.
 No shared skill or AGENTS.md change is required for this first occurrence.
+
+## Resolution
+Reviewed 2026-12-28. DTE-81 records a successful startup after the local
+profiling fix. PID 1 identifies the intended process only for this container
+launcher. A shared guard could silently disable profiling elsewhere.
+Revisit if the preload becomes a reusable helper or the failure recurs.
 
 ## Notes
 Both failed local containers were removed. No production workflow failed.
