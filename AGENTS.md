@@ -1,10 +1,9 @@
 # AGENTS.md
 
 ## Purpose
-This repository manages Martin's personal operating setup and routing.
-Team working rules are owned by `tech-plugins/docs/adrez-working-rules.md`
-and distributed in repository `AGENTS.md` files. Team members do not run this sync.
-Keep repo-specific details in the owning repository.
+Martin's personal setup and routing live here. Team rules flow from
+`tech-plugins/docs/adrez-working-rules.md` to repo `AGENTS.md` files.
+Keep repo details local. Team members never run this sync.
 
 ## Communication
 - Respond in the user's language unless they explicitly ask otherwise.
@@ -63,6 +62,7 @@ The installed plugin's `skill-inventory.txt` defines ownership. Local sync must
 validate it and reject duplicate direct source or runtime skills.
 
 ## Routing Rules
+- Outlook drafts and replies: follow [draft formatting](ops/outlook-drafts.md).
 - Decide target repo + skill before editing.
 - New SharePoint/OneDrive Excel, input sheet, mapping sheet, or manual spreadsheet request defaults to `entity-spreadsheet-ingestion`; examples: "pridej input sheet", "napoj tenhle Excel", "dostan tenhle SharePoint/OneDrive soubor do Snowflake".
 - Landing/file pickup/`ingest_config.yml` only: `entity-extractor-spreadsheets`.
