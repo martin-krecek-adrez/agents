@@ -17,6 +17,7 @@ PRUNED_DIRECTORY_NAMES = frozenset(
 
 # Instruction-source scope only. Do not reuse these exclusions for runtime data.
 EXCLUDED_INSTRUCTION_SUBTREES = (
+    ("_outputs",),
     ("docs", ".vitepress", "dist"),
     ("extractor-documents",),
     ("adrez-data-assistant",),

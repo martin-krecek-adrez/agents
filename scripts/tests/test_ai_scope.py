@@ -43,6 +43,8 @@ class ManagedAgentsScopeTests(unittest.TestCase):
                 workspace / "AGENTS.md",
                 workspace / "owned-repo" / "AGENTS.md",
                 workspace / "owned-repo" / "archive" / "AGENTS.md",
+                workspace / "owned-repo" / "_outputs" / "AGENTS.md",
+                workspace / "_outputs-source" / "AGENTS.md",
                 workspace / "dbt-cloud" / "models" / "l2_base" / "AGENTS.md",
             ]
             excluded = [
@@ -50,6 +52,8 @@ class ManagedAgentsScopeTests(unittest.TestCase):
                 workspace / "market-overview-analysis" / "AGENTS.md",
                 workspace / "old" / "AGENTS.md",
                 workspace / "_handoffs" / "packet" / "AGENTS.md",
+                workspace / "_outputs" / "AGENTS.md",
+                workspace / "_outputs" / "report" / "fixture" / "AGENTS.md",
                 workspace / "docs" / ".vitepress" / "dist" / "poster" / "AGENTS.md",
                 workspace / "extractor-documents" / "AGENTS.md",
                 workspace / "adrez-data-assistant" / "AGENTS.md",
