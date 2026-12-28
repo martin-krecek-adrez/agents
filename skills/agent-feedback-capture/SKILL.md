@@ -4,7 +4,7 @@ description: Capture reusable Adrez harness feedback as structured inbox items f
 scope: business
 status: active
 owner: martin
-last_reviewed: 2026-09-14
+last_reviewed: 2026-12-28
 compatibility: Requires /Users/martin/Documents/adrez/agents/feedback.
 ---
 
@@ -29,7 +29,12 @@ Do not use this skill for normal product-code bugs unless the reusable lesson is
 about agent/harness behavior.
 
 ## Default Output
-Create one Markdown item in:
+In read-only or report-only scope, summarize the lesson in the response.
+Do not write an inbox item or change Linear.
+
+Check for an existing item about the same failure and resolution. Add new
+evidence there when useful. Preserve unrelated notes with a different slug.
+Create one Markdown item for each new lesson in:
 
 ```text
 /Users/martin/Documents/adrez/agents/feedback/inbox/YYYY-MM-DD-short-slug.md
@@ -58,15 +63,11 @@ Use:
   cannot be promoted until reviewed.
 
 ## Local Note vs Linear
-Create a local feedback item for reusable lessons, unclear future triage, or
-small harness improvements.
-
-Create a Linear issue as well when:
-- the change needs design discussion,
-- it affects multiple repos or production workflows,
-- it requires ownership or prioritization,
-- it is security, privacy, reliability, or architecture relevant,
-- it cannot be safely implemented in the current thread.
+Keep small lessons in the inbox. Follow `adrez-linear-workflow` for tracking.
+Respect no-Linear requests. Reuse an applicable issue for material updates.
+Create an issue only on explicit request or for substantial independent work
+that spans sessions, needs coordination, or has significant business or
+production impact. Severity alone does not require a new issue.
 
 ## Promotion Policy
 - First occurrence: capture feedback.
@@ -80,7 +81,7 @@ Create a Linear issue as well when:
   5. durable docs or Linear issue.
 
 ## Done Checklist
-- Feedback item exists in `feedback/inbox/`.
+- In writable scope, the inbox item records the lesson once.
 - The item is sanitized or marks `sensitive_data_checked: no`.
 - Suggested promotion target is explicit.
-- Larger design work has a Linear issue when needed.
+- Tracking follows the requested scope and the shared Linear rules.

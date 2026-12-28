@@ -37,11 +37,11 @@ Last reviewed: 2026-10-19
 | `adrez-thread-orchestration` | keep | Coordinates a bounded set of user-owned sidebar tasks under one MAIN task, with a compact registry and explicit lifecycle mandate. | Keep its sidebar-task boundary distinct from internal subagent orchestration. |
 | `adrez-thread-handoff` | keep | Reviewed 2026-10-05. Source: `skills/adrez-thread-handoff`. Six independent handoff scenarios passed after refinement. Creates a destination only on an explicit request. | Observe real handoffs. Keep project coordination in `adrez-thread-orchestration`. Install through the standard source-to-runtime sync. |
 | `adrez-linear-workflow` | keep | Reviewed 2026-10-04: new issues only for substantial independent work; minor fixes reuse an issue or stay untracked. Portfolio routing is unchanged. | Observe issue volume under the new threshold. |
-| `agent-feedback-capture` | keep | Captures raw reusable harness feedback. | No change. |
+| `agent-feedback-capture` | tighten | Reviewed 2026-12-28. Respect read-only scope, reuse matching evidence and apply the shared Linear threshold. | Keep promotion separate from capture. |
 | `ai-context-maintenance` | keep | Owns AGENTS, inventory, sync, and context governance. | Enforce plugin boundary. |
-| `avalanche-metadata-update` | keep | Product-specific metadata refresh remains outside plugin V1. Its build command matches the current `gpt-5.4-mini` and 1,600-token metadata-builder contract. | Reassess for a later plugin release only if the workflow becomes portable. |
+| `avalanche-metadata-update` | keep | Reviewed 2026-12-28. Verified the technical and Avalanche 2.0 catalog workflows against metadata-builder and the Avalanche MCP validator. | Reassess for a later plugin release only if the workflow becomes portable. |
 | `grill-me` | keep | Reviewed 2026-10-19. Martin still uses the focused one-question-at-a-time plan and design interview workflow. | Keep the narrow trigger and do not merge it into generic decision support. |
-| `write-commit` | keep | Generic commit-message wording. | No change. |
+| `write-commit` | tighten | Reviewed 2026-12-28. Base wording on the intended diff and avoid unintended issue closure. | Keep delivery in repo-pr-handoff. |
 
 ## Archived skill decisions
 

@@ -4,75 +4,40 @@ description: Write well-structured commit messages. Use when the user asks for a
 scope: business
 status: active
 owner: martin
-last_reviewed: 2026-09-14
+last_reviewed: 2026-12-28
 ---
 
 # Write Commit
 
-## Conventions
+## Scope
 
-- Check repo's existing commits first (`git log --oneline -20`)
-- Subject: imperative mood, 50 chars max, capitalized, no period
-- Body: wrap at 72 chars, explain what and why (not how)
-- Skip body for trivial/self-explanatory changes (renames, typos, simple fixes)
-- Use conventional prefixes (`feat:`, `fix:`, `docs:`) only if repo uses them
+Draft wording for the intended change. A wording request alone does not
+authorize staging, committing, pushing, or opening a PR. For delivery,
+follow the repository rules and `repo-pr-handoff`.
 
-## Format
+## Choose the message
 
-```
-<Subject - imperative, 50 chars max>
-
-<Body - wrap at 72 chars>
-
-Explain motivation: what problem does this solve?
-Why this approach over alternatives?
-
-- Bullet points for multiple changes
-- Keep each point concise
-
-Fixes #123
-```
+1. Read the repository conventions and recent subjects (`git log --oneline -20`).
+   Prefer explicit repository rules over the defaults below.
+2. For a staged commit, inspect `git diff --cached --stat` and
+   `git diff --cached`. Exclude unrelated working tree changes from the message.
+   If the user supplies a diff or requests wording before staging, use that scope.
+3. Start with a capitalized imperative verb. Aim for at most 50 characters
+   and omit the final period. Use conventional prefixes only where expected.
+4. For a non-obvious change, leave a blank line and explain the problem and
+   effect. Wrap the body at 72 characters. Include only verified results.
+5. Use a neutral reference for related issues. Use closing keywords only
+   when the change resolves the issue and closure is intended.
 
 ## Examples
 
-Subject-only (trivial changes):
-
 ```
-Fix typo in README
+Correct the feedback template path
 ```
 
 ```
-Rename auth module to authentication
+Accept multiline Airflow pipeline calls
+
+The inventory check rejected valid calls with additional arguments.
+Keep checking that the daily pipeline disables semantic processing.
 ```
-
-```
-Add input validation for email field
-```
-
-With body (complex changes):
-
-```
-Refactor authentication to use JWT
-
-Session-based auth required sticky sessions, complicating
-horizontal scaling. JWT tokens are stateless and verifiable
-by any server instance.
-
-Trade-off: tokens cannot be invalidated before expiry.
-Added a token blacklist for logout and password changes.
-```
-
-```
-Fix race condition in queue processor
-
-Multiple workers could claim the same job when polling
-simultaneously. Added row-level locking.
-
-Fixes #847
-```
-
-## Avoid
-
-- `Fix stuff`, `WIP`, `Update file.js` (too vague)
-- Past tense (`Fixed` instead of `Fix`)
-- Mixing unrelated changes

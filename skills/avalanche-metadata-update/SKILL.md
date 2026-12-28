@@ -4,7 +4,7 @@ description: Rebuild, validate, export, and sync metadata-builder outputs for Av
 scope: business
 status: active
 owner: martin
-last_reviewed: 2026-09-28
+last_reviewed: 2026-12-28
 compatibility: Requires /Users/martin/Documents/adrez/metadata-builder and optionally /Users/martin/Documents/adrez/avalanche-mcp.
 ---
 
