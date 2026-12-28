@@ -326,7 +326,7 @@
         {
           "path": "airflow-orchestrator/plugins/dag_factories/adrez_360_processing.py",
           "required_patterns": [
-            "attach_default_pipeline\\(dag=dag, semantic_enabled=False\\)"
+            "\\battach_default_pipeline\\(\\s*dag\\s*=\\s*dag\\s*,\\s*semantic_enabled\\s*=\\s*False\\s*[,)]"
           ]
         }
       ]
